@@ -14,7 +14,7 @@ jobs:
         uses: actions/checkout@master
 
       - name: Set up Python 3.9
-        uses: actions/setup-python@v1
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
         with:
           python-version: 3.9
 
@@ -25,6 +25,6 @@ jobs:
         run: python -m build
 
       - name: Publish to PyPi
-        uses: pypa/gh-action-pypi-publish@v1.5.0
+        uses: pypa/gh-action-pypi-publish@717ba43cfbb0387f6ce311b169a825772f54d295 # v1.5.0
         with:
           password: ${{ secrets.PYPI_TOKEN }}
