@@ -227,10 +227,13 @@ class ScyllaApiCommand:
             res = self.rest_client.dispatch_rest_method(rest_method_kind=kind_str,
                                                         resource_path=path_format.format(**path_dict),
                                                         query_params=params_dict)
-            if res.status_code != 200:
-                print(res.json())
-            elif not pretty_printer:
+            if res.status_code == 200 and not pretty_printer:
                 print(res.text)
+            elif 200 <= res.status_code < 300 and not res.content.strip():
+                # Void operations such as taking a snapshot have no JSON to print.
+                return
+            elif res.status_code != 200:
+                print(res.json())
             else:
                 pretty_printer.pprint(res.json())
 
